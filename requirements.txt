@@ -1,0 +1,32 @@
+# Core AI and Agent Framework
+langchain>=0.3.0
+langchain-openai>=0.2.0
+openai>=1.0.0
+
+# Speech and Audio
+edge-tts>=6.0.0
+pygame>=2.5.0
+speechrecognition>=3.10.0
+
+# System Control and Automation
+pyautogui>=0.9.54
+screen-brightness-control>=0.22.0
+pyperclip>=1.8.2
+pillow>=10.0.0          # required by pyautogui for screenshot
+
+# System Monitoring
+psutil>=5.9.0
+GPUtil>=1.4.0           # optional, for GPU monitoring
+
+# Scheduling and Automation
+schedule>=1.2.0
+pywhatkit>=5.4          # for YouTube playback
+
+# Windows API (optional but recommended)
+pywin32>=306           # provides Windows-specific APIs
+
+# Note: The following are NOT required but may be used in extended versions:
+# - keyboard, mouse (for advanced input simulation)
+# - opencv-python, pytesseract (for computer vision)
+# - speedtest-cli (for internet speed test)
+# - beautifulsoup4, requests (for web scraping)
