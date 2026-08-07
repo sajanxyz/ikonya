@@ -1,7 +1,5 @@
-# Core AI and Agent Framework
-langchain>=0.3.0
-langchain-openai>=0.2.0
-openai>=1.0.0
+# Core AI client
+requests>=2.31.0
 
 # Speech and Audio
 edge-tts>=6.0.0

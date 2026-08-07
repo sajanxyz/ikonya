@@ -3,8 +3,6 @@
 import os
 import time
 from pathlib import Path
-import pyautogui
-import pyperclip
 from datetime import datetime
 
 def file_search(filename: str) -> str:
@@ -37,9 +35,13 @@ def file_search(filename: str) -> str:
 
 def take_screenshot(filename: str = None) -> str:
     """Take a screenshot and save to current directory."""
-    name = filename if filename else f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
-    pyautogui.screenshot().save(name)
-    return f"Screenshot saved as {name}"
+    try:
+        import pyautogui
+        name = filename if filename else f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
+        pyautogui.screenshot().save(name)
+        return f"Screenshot saved as {name}"
+    except ImportError:
+        return "Screenshot capability requires pyautogui. Install the desktop dependencies and retry."
 
 def read_file(filepath: str) -> str:
     """Read content of a text file."""
@@ -70,6 +72,7 @@ def write_file(filepath: str, content: str) -> str:
 def copy_to_clipboard(text: str) -> str:
     """Copy text to clipboard."""
     try:
+        import pyperclip
         pyperclip.copy(text)
         return f"Copied to clipboard: {text[:100]}..."
     except Exception as e:
@@ -78,6 +81,7 @@ def copy_to_clipboard(text: str) -> str:
 def paste_from_clipboard() -> str:
     """Get current clipboard content."""
     try:
+        import pyperclip
         text = pyperclip.paste()
         if not text:
             return "Clipboard is empty."

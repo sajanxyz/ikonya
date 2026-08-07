@@ -1,4 +1,7 @@
-from .speech import get_audio, speak, listen
-from .ai_client import get_ai_response, get_ai_client
-from .monitor import get_monitor, SystemMonitor
-from .automation import get_automation, AutomationEngine
+"""Service package.
+
+Services intentionally are not imported here: speech, automation, and desktop
+drivers have optional native dependencies and must not block the AI runtime.
+Import the required submodule explicitly (for example,
+``from services.ai_client import GeminiClient``).
+"""

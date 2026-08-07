@@ -1,0 +1,9 @@
+.env
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/logs/
+data/ikonya.db
+data/ikonya.db-shm
+data/ikonya.db-wal

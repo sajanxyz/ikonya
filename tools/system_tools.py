@@ -4,6 +4,7 @@ import os
 import time
 import subprocess
 import platform
+from datetime import datetime
 
 def open_application(app_name: str) -> str:
     """Opens a Windows application. Supports: chrome, notepad, calculator, explorer, cmd, vs code, spotify, settings, taskmgr."""

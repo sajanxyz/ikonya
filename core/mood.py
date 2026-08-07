@@ -13,13 +13,27 @@ class MoodAnalyzer:
         self.current_mood = self.data.get("current", "neutral")
     
     def _load(self) -> dict:
-        if MOOD_FILE.exists():
-            with open(MOOD_FILE, "r") as f:
-                return json.load(f)
-        return {"history": [], "current": "neutral", "daily_summary": {}}
+        default = {"history": [], "current": "neutral", "daily_summary": {}}
+        if not MOOD_FILE.exists():
+            return default
+        try:
+            with open(MOOD_FILE, "r", encoding="utf-8") as file:
+                data = json.load(file)
+            if not isinstance(data, dict):
+                return default
+            data.setdefault("history", [])
+            data.setdefault("current", "neutral")
+            data.setdefault("daily_summary", {})
+            if not isinstance(data["history"], list):
+                data["history"] = []
+            if not isinstance(data["daily_summary"], dict):
+                data["daily_summary"] = {}
+            return data
+        except (OSError, ValueError, TypeError):
+            return default
     
     def _save(self):
-        with open(MOOD_FILE, "w") as f:
+        with open(MOOD_FILE, "w", encoding="utf-8") as f:
             json.dump(self.data, f, indent=2)
     
     def analyze(self, text: str) -> str:
@@ -64,9 +78,12 @@ class MoodAnalyzer:
         moods = []
         cutoff = datetime.now().timestamp() - days * 86400
         for entry in self.data["history"]:
-            ts = datetime.fromisoformat(entry["timestamp"]).timestamp()
-            if ts >= cutoff:
-                moods.append(entry["mood"])
+            try:
+                ts = datetime.fromisoformat(entry["timestamp"]).timestamp()
+                if ts >= cutoff:
+                    moods.append(entry["mood"])
+            except (KeyError, TypeError, ValueError):
+                continue
         if not moods:
             return {}
         counter = Counter(moods)
