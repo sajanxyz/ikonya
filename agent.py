@@ -1,8 +1,4 @@
-"""IKONYA runtime composition root.
 
-Gemini supplies semantic plans, but capability execution is mediated by the
-registry, policy, confirmation, recovery, audit, and memory subsystems below.
-"""
 
 from __future__ import annotations
 
@@ -18,17 +14,17 @@ from core.planning import SemanticPlanner
 from core.policy import ActionPolicy
 from core.recovery import RecoveryManager
 from core.telemetry import TelemetryService
-from services.ai_client import GeminiClient, get_ai_client
+from services.model_router import ModelRouter, get_model_router
 
 
 class IkonyaRuntime:
-    """Composes independently testable systems into one operational assistant."""
+    
 
-    def __init__(self, client: GeminiClient | None = None) -> None:
+    def __init__(self, client: ModelRouter | None = None) -> None:
         registry = build_default_registry()
         telemetry = TelemetryService()
         self.conversation = ConversationManager(
-            planner=SemanticPlanner(client or get_ai_client(), registry),
+            planner=SemanticPlanner(client or get_model_router(), registry),
             policy=ActionPolicy(registry),
             executor=PlanExecutor(registry, telemetry, RecoveryManager(), ExecutionMemory()),
             memory=get_memory(),
@@ -36,7 +32,7 @@ class IkonyaRuntime:
         )
 
     def process(self, user_input: str) -> str:
-        """Run one complete, safe agent turn and return user-facing text."""
+        
         return self.conversation.process(user_input).text
 
 
@@ -45,7 +41,7 @@ _runtime_lock = threading.Lock()
 
 
 def get_runtime() -> IkonyaRuntime:
-    """Create the process runtime once so confirmations persist across turns."""
+    
     global _runtime
     if _runtime is None:
         with _runtime_lock:
@@ -55,5 +51,5 @@ def get_runtime() -> IkonyaRuntime:
 
 
 def run_agent(user_input: str) -> str:
-    """Backward-compatible public entry point for text and voice interfaces."""
+    
     return get_runtime().process(user_input)

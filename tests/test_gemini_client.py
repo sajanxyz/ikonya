@@ -1,4 +1,4 @@
-"""Unit tests for Gemini request construction and response parsing."""
+
 
 from __future__ import annotations
 
@@ -36,12 +36,12 @@ class GeminiClientTests(unittest.TestCase):
                 data_dir=root, log_dir=root / "logs", gemini_api_key="test-key", gemini_model="gemini-flash-latest"
             )
             session = _Session()
-            client = GeminiClient(settings, session=session)  # type: ignore[arg-type]
+            client = GeminiClient(settings, session=session)  
 
             response = client.chat([GeminiMessage("user", "Ping")], system_instruction="Be brief.")
 
             self.assertEqual(response, "Gemini connected.")
             args, kwargs = session.calls[0]
             self.assertTrue(str(args[0]).endswith("/models/gemini-flash-latest:generateContent"))
-            self.assertEqual(kwargs["headers"]["X-goog-api-key"], "test-key")  # type: ignore[index]
-            self.assertEqual(kwargs["json"]["systemInstruction"]["parts"][0]["text"], "Be brief.")  # type: ignore[index]
+            self.assertEqual(kwargs["headers"]["X-goog-api-key"], "test-key")  
+            self.assertEqual(kwargs["json"]["systemInstruction"]["parts"][0]["text"], "Be brief.")  

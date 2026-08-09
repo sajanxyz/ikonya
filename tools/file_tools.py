@@ -1,4 +1,4 @@
-"""File operations: search, read/write, screenshots, clipboard."""
+
 
 import os
 import time
@@ -6,12 +6,12 @@ from pathlib import Path
 from datetime import datetime
 
 def file_search(filename: str) -> str:
-    """Search for a file in user's home directory and open first match."""
+    
     search_path = os.path.expanduser('~')
     results = []
     try:
         for root, dirs, files in os.walk(search_path):
-            # Skip system and hidden folders
+            
             if any(x in root for x in ['AppData', 'Windows', 'System32', '.git', '__pycache__']):
                 continue
             for f in files:
@@ -34,7 +34,7 @@ def file_search(filename: str) -> str:
     return f"No file found: {filename}"
 
 def take_screenshot(filename: str = None) -> str:
-    """Take a screenshot and save to current directory."""
+    
     try:
         import pyautogui
         name = filename if filename else f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
@@ -44,14 +44,14 @@ def take_screenshot(filename: str = None) -> str:
         return "Screenshot capability requires pyautogui. Install the desktop dependencies and retry."
 
 def read_file(filepath: str) -> str:
-    """Read content of a text file."""
+    
     try:
         path = Path(filepath)
         if not path.exists():
             return f"File not found: {filepath}"
         with open(path, 'r', encoding='utf-8') as f:
             content = f.read()
-        # Truncate if too long
+        
         if len(content) > 2000:
             content = content[:2000] + "\n... (truncated)"
         return content
@@ -59,7 +59,7 @@ def read_file(filepath: str) -> str:
         return f"Error reading file: {e}"
 
 def write_file(filepath: str, content: str) -> str:
-    """Write content to a text file."""
+    
     try:
         path = Path(filepath)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -70,7 +70,7 @@ def write_file(filepath: str, content: str) -> str:
         return f"Error writing file: {e}"
 
 def copy_to_clipboard(text: str) -> str:
-    """Copy text to clipboard."""
+    
     try:
         import pyperclip
         pyperclip.copy(text)
@@ -79,7 +79,7 @@ def copy_to_clipboard(text: str) -> str:
         return f"Copy error: {e}"
 
 def paste_from_clipboard() -> str:
-    """Get current clipboard content."""
+    
     try:
         import pyperclip
         text = pyperclip.paste()

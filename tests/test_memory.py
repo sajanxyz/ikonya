@@ -1,4 +1,4 @@
-"""Tests for compact, durable conversational memory."""
+
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ class MemoryServiceTests(unittest.TestCase):
             settings = Settings(
                 data_dir=root,
                 log_dir=root / "logs",
-                gemini_api_key="test-key",
+                gemini_api_keys=("test-key",),
                 recent_turn_limit=4,
                 summary_turn_threshold=3,
             )
@@ -31,8 +31,8 @@ class MemoryServiceTests(unittest.TestCase):
             ):
                 memory.record_turn(user, assistant)
 
-            self.assertEqual(memory.get_fact("profile:name").value, "Maya")  # type: ignore[union-attr]
-            self.assertEqual(memory.get_fact("profile:location").value, "Kathmandu")  # type: ignore[union-attr]
+            self.assertEqual(memory.get_fact("profile:name").value, "Maya")  
+            self.assertEqual(memory.get_fact("profile:location").value, "Kathmandu")  
             self.assertLessEqual(len(memory.get_recent_turns(limit=99)), 4)
             retrieved = memory.retrieve("What is my name and where do I live?")
             self.assertIn("profile:name", {fact.key for fact in retrieved.facts})

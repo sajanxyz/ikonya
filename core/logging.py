@@ -1,4 +1,4 @@
-"""Logging configuration shared by all IKONYA subsystems."""
+
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from config import get_settings
 
 
 def configure_logging() -> logging.Logger:
-    """Configure structured, rotating application logs exactly once."""
+    
     logger = logging.getLogger("ikonya")
     if logger.handlers:
         return logger

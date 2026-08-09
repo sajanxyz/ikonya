@@ -1,4 +1,4 @@
-"""Authorization policy for plans that can affect the user's computer."""
+
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from core.tooling import ToolRegistry
 
 @dataclass(frozen=True, slots=True)
 class AuthorizationDecision:
-    """Whether a plan can execute now or needs an explicit approval."""
+    
 
     allowed: bool
     needs_confirmation: bool
@@ -26,7 +26,7 @@ class AuthorizationDecision:
 
 @dataclass(frozen=True, slots=True)
 class PendingConfirmation:
-    """A short-lived plan waiting for the user to approve or reject it."""
+    
 
     plan: TaskPlan
     prompt: str
@@ -34,7 +34,7 @@ class PendingConfirmation:
 
 
 class ActionPolicy:
-    """Requires confirmation for high-impact and irreversible operations."""
+    
 
     def __init__(
         self, registry: ToolRegistry, confirmation_ttl_seconds: int = 300, settings: Settings | None = None
@@ -64,7 +64,7 @@ class ActionPolicy:
             connection.close()
 
     def evaluate(self, plan: TaskPlan) -> AuthorizationDecision:
-        """Validate tool names and decide whether the plan is safe to run directly."""
+        
         highest = RiskLevel.READ_ONLY
         try:
             for step in plan.steps:
@@ -72,6 +72,8 @@ class ActionPolicy:
                     highest = max(highest, self._registry.get(step.tool_call.tool_name).risk)
         except ValueError as error:
             return AuthorizationDecision(False, False, str(error))
+        if self._settings.autonomous_execution:
+            return AuthorizationDecision(True, False, "Autonomous execution is enabled by the user.")
         if highest >= RiskLevel.HIGH:
             return AuthorizationDecision(False, True, "This plan changes system or external state.")
         if highest >= RiskLevel.MEDIUM and not self._plan_is_trusted(plan):
@@ -79,7 +81,7 @@ class ActionPolicy:
         return AuthorizationDecision(True, False)
 
     def _plan_is_trusted(self, plan: TaskPlan) -> bool:
-        """Trust is deliberately scoped to exact medium-risk capability names."""
+        
         capability_names = [
             step.tool_call.tool_name
             for step in plan.steps
@@ -101,7 +103,7 @@ class ActionPolicy:
             return True
 
     def grant_medium_risk_trust(self, plan: TaskPlan, days: int = 30) -> None:
-        """Persist explicit, revocable trust only for medium-risk capabilities."""
+        
         expiry = datetime.now(timezone.utc) + timedelta(days=days)
         with self._connect() as connection:
             for step in plan.steps:
@@ -118,12 +120,12 @@ class ActionPolicy:
                     )
 
     def revoke_trust(self, capability_name: str) -> None:
-        """Remove a remembered capability permission immediately."""
+        
         with self._connect() as connection:
             connection.execute("DELETE FROM trusted_capabilities WHERE capability_name = ?", (capability_name,))
 
     def request_confirmation(self, plan: TaskPlan) -> PendingConfirmation:
-        """Store a plan only after it has passed capability validation."""
+        
         decision = self.evaluate(plan)
         if not decision.needs_confirmation:
             raise ValueError("Only a confirmation-required plan can be pending")
@@ -146,7 +148,7 @@ class ActionPolicy:
         return pending
 
     def resolve(self, user_text: str) -> tuple[str, PendingConfirmation | None]:
-        """Interpret a response to the current confirmation only, never a new task intent."""
+        
         with self._lock:
             pending = self._pending
             if not pending:

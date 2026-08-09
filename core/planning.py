@@ -1,4 +1,4 @@
-"""Natural-language task planning with strict, model-independent validation."""
+
 
 from __future__ import annotations
 
@@ -13,11 +13,12 @@ from core.tooling import ToolInvocationError, ToolRegistry
 
 
 class PlanningError(RuntimeError):
-    """Raised when the planning model cannot produce a valid task plan."""
+    pass
+    
 
 
 class PlanningBackend(Protocol):
-    """Boundary that allows Gemini or a deterministic test backend to plan work."""
+    
 
     def generate_json(self, system_instruction: str, user_request: str) -> Mapping[str, Any]: ...
 
@@ -45,20 +46,24 @@ Return only a JSON object matching exactly this shape:
   ]
 }
 
-Do not include hidden reasoning. Use at most six steps. The following are the
-only registered tool definitions:
+Do not include hidden reasoning. Use at most six steps. For a
+send_whatsapp_message action, preserve the user's message exactly. Do not
+rewrite, improve, translate, summarize, or add words to it. When the recent
+conversation shows that you asked for the exact message, use the current user
+message verbatim as the message argument. The following are the only
+registered tool definitions:
 """
 
 
 @dataclass(slots=True)
 class SemanticPlanner:
-    """Converts validated structured model output into immutable domain plans."""
+    
 
     backend: PlanningBackend
     registry: ToolRegistry
 
     def plan(self, user_request: str, runtime_context: str) -> TaskPlan:
-        """Request and validate a plan; malformed model output is never executable."""
+        
         request = user_request.strip()
         if not request:
             raise PlanningError("Cannot plan an empty request")

@@ -1,4 +1,4 @@
-"""Conversation manager coordinating memory, planning, authorization, and action."""
+
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from core.policy import ActionPolicy
 
 @dataclass(slots=True)
 class ConversationManager:
-    """The central intelligence loop for one IKONYA session."""
+    
 
     planner: SemanticPlanner
     policy: ActionPolicy
@@ -25,7 +25,7 @@ class ConversationManager:
     session_id: str = "default"
 
     def process(self, user_input: str) -> TurnOutcome:
-        """Process a turn while making state-changing actions explicit and auditable."""
+        
         request = user_input.strip()
         if not request:
             return TurnOutcome("I did not catch that, Boss. Please say it again.", TaskPlan.conversation("", ""))

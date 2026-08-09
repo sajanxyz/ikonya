@@ -1,9 +1,4 @@
-"""Gemini REST client used by IKONYA's language-model boundary.
 
-The implementation uses the documented ``generateContent`` HTTP endpoint,
-which keeps the app independent of a heavyweight SDK and makes every request
-shape explicit and testable.
-"""
 
 from __future__ import annotations
 
@@ -19,16 +14,18 @@ from core.logging import logger
 
 
 class AIConfigurationError(RuntimeError):
-    """Raised when IKONYA is started without a Gemini API key."""
+    pass
+    
 
 
 class AIServiceError(RuntimeError):
-    """Raised for a failed or malformed Gemini API response."""
+    pass
+    
 
 
 @dataclass(frozen=True, slots=True)
 class GeminiMessage:
-    """A text chat message sent to Gemini."""
+    
 
     role: str
     text: str
@@ -38,7 +35,7 @@ class GeminiMessage:
 
 
 class GeminiClient:
-    """Small, synchronous Gemini client with robust response validation."""
+    
 
     def __init__(self, settings: Settings | None = None, *, session: requests.Session | None = None) -> None:
         self._settings = settings or get_settings()
@@ -56,7 +53,7 @@ class GeminiClient:
         tools: Sequence[Mapping[str, Any]] = (),
         generation_config: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Call Gemini and return its full JSON payload for text or function calls."""
+        
         if not self.is_configured:
             raise AIConfigurationError("Gemini is not configured. Add GEMINI_API_KEY to .env and restart IKONYA.")
         if not contents:
@@ -101,7 +98,7 @@ class GeminiClient:
 
     @staticmethod
     def extract_text(response: Mapping[str, Any]) -> str:
-        """Extract all textual candidate parts while ignoring non-text tool parts."""
+        
         try:
             parts = response["candidates"][0]["content"]["parts"]
         except (KeyError, IndexError, TypeError) as error:
@@ -116,7 +113,7 @@ class GeminiClient:
         return self.extract_text(response)
 
     def generate_json(self, system_instruction: str, user_request: str) -> Mapping[str, Any]:
-        """Generate a JSON object for planners without trusting unvalidated model text."""
+        
         response = self.generate_content(
             [{"role": "user", "parts": [{"text": user_request}]}],
             system_instruction=system_instruction,
@@ -135,7 +132,7 @@ _client: GeminiClient | None = None
 
 
 def get_ai_client() -> GeminiClient:
-    """Return the process-wide Gemini client."""
+    
     global _client
     if _client is None:
         _client = GeminiClient()
@@ -143,8 +140,13 @@ def get_ai_client() -> GeminiClient:
 
 
 def get_ai_response(prompt: str, system_prompt: str | None = None) -> str:
-    """Generate one Gemini response, preserving the legacy helper API."""
+    
     try:
-        return get_ai_client().chat([GeminiMessage("user", prompt)], system_instruction=system_prompt)
-    except (AIConfigurationError, AIServiceError) as error:
+        from services.model_router import ModelRouterError, get_model_router
+
+        response = get_model_router().generate_content(
+            [GeminiMessage("user", prompt).as_payload()], system_instruction=system_prompt
+        )
+        return GeminiClient.extract_text(response)
+    except (AIConfigurationError, AIServiceError, ModelRouterError) as error:
         return f"AI unavailable: {error}"

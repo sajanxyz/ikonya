@@ -1,4 +1,4 @@
-"""Dependency-aware execution and bounded recovery for approved task plans."""
+
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from core.tooling import ToolInvocationError, ToolRegistry
 
 
 class PlanExecutor:
-    """Executes semantic steps in order and retries only safe idempotent work."""
+    
 
     def __init__(
         self,

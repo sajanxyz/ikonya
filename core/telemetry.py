@@ -1,4 +1,4 @@
-"""Local operational audit trail with secret-aware metadata redaction."""
+
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from core.contracts import ToolResult, utc_now
 
 
 class TelemetryService:
-    """Persists capability outcomes for diagnosis and recovery without raw secrets."""
+    
 
     def __init__(self, settings: Settings | None = None) -> None:
         self._settings = settings or get_settings()
@@ -56,7 +56,7 @@ class TelemetryService:
             )
 
     def record_recovery(self, plan_id: str, step_id: str, tool_name: str, action: str, message: str) -> None:
-        """Record why a bounded retry, stop, or user handoff occurred."""
+        
         with self._connect() as connection:
             connection.execute(
                 """INSERT INTO recovery_audit(plan_id, step_id, tool_name, action, message, created_at)

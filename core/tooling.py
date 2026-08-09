@@ -1,4 +1,4 @@
-"""Typed capability registry and safe adapter for IKONYA tools."""
+
 
 from __future__ import annotations
 
@@ -11,18 +11,19 @@ from core.logging import logger
 
 
 class ToolInvocationError(ValueError):
-    """Raised when a planner proposes an invalid invocation."""
+    pass
+    
 
 
 class ToolHandler(Protocol):
-    """A callable capability exposed to the reasoning system."""
+    
 
     def __call__(self, **kwargs: Any) -> str | ToolResult: ...
 
 
 @dataclass(frozen=True, slots=True)
 class ParameterSpec:
-    """One JSON-schema-like tool input exposed to the planner."""
+    
 
     name: str
     description: str
@@ -39,7 +40,7 @@ class ParameterSpec:
 
 @dataclass(frozen=True, slots=True)
 class ToolSpec:
-    """Declarative description of a capability, separate from its implementation."""
+    
 
     name: str
     description: str
@@ -64,13 +65,13 @@ class ToolSpec:
 
 
 class ToolRegistry:
-    """The only supported route from a model plan to an actual side effect."""
+    
 
     def __init__(self) -> None:
         self._tools: dict[str, ToolSpec] = {}
 
     def register(self, spec: ToolSpec) -> None:
-        """Register a tool once, rejecting ambiguous names and invalid signatures."""
+        
         if not spec.name.replace("_", "").isalnum() or not spec.name:
             raise ValueError(f"Invalid tool name: {spec.name!r}")
         if spec.name in self._tools:
@@ -96,7 +97,7 @@ class ToolRegistry:
         return [tool.planner_schema() for tool in self._tools.values()]
 
     def invoke(self, name: str, arguments: Mapping[str, Any]) -> ToolResult:
-        """Validate and invoke one declared capability without leaking tracebacks."""
+        
         spec = self.get(name)
         if not isinstance(arguments, Mapping):
             raise ToolInvocationError(f"Arguments for {name} must be an object")

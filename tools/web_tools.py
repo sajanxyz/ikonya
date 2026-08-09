@@ -1,4 +1,4 @@
-"""Web tools: search, open websites, YouTube, weather, news."""
+
 
 import webbrowser
 import urllib.parse
@@ -7,13 +7,13 @@ import requests
 from config import WEATHER_API_KEY, NEWS_API_KEY
 
 def web_search(query: str) -> str:
-    """Search Google for the query and open browser."""
+    
     url = f"https://www.google.com/search?q={urllib.parse.quote(query)}"
     webbrowser.open(url)
     return f"Searched Google for: {query}"
 
 def open_website(name_or_url: str) -> str:
-    """Open a well-known website or any URL."""
+    
     sites = {
         "youtube": "https://youtube.com",
         "facebook": "https://facebook.com",
@@ -37,7 +37,7 @@ def open_website(name_or_url: str) -> str:
     return f"Unknown website: {name_or_url}"
 
 def play_youtube(song: str) -> str:
-    """Play a song/video on YouTube."""
+    
     try:
         import pywhatkit
         pywhatkit.playonyt(song)
@@ -46,7 +46,7 @@ def play_youtube(song: str) -> str:
         return f"Failed to play on YouTube: {e}"
 
 def get_weather(city: str = None) -> str:
-    """Get current weather for a city (default: Ilam, Nepal)."""
+    
     if not WEATHER_API_KEY:
         return "Weather API key not configured. Set WEATHER_API_KEY environment variable."
     if not city:
@@ -66,7 +66,7 @@ def get_weather(city: str = None) -> str:
         return f"Weather error: {e}"
 
 def get_news_headlines(category: str = "general") -> str:
-    """Get top news headlines (category: general, technology, sports, etc.)."""
+    
     if not NEWS_API_KEY:
         return "News API key not configured."
     url = f"https://newsapi.org/v2/top-headlines?country=us&category={category}&apiKey={NEWS_API_KEY}"

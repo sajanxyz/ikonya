@@ -5,12 +5,14 @@ requests>=2.31.0
 edge-tts>=6.0.0
 pygame>=2.5.0
 speechrecognition>=3.10.0
+sounddevice>=0.4.7
 
 # System Control and Automation
 pyautogui>=0.9.54
 screen-brightness-control>=0.22.0
 pyperclip>=1.8.2
 pillow>=10.0.0          # required by pyautogui for screenshot
+pytesseract>=0.3.10
 
 # System Monitoring
 psutil>=5.9.0

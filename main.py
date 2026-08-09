@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""IKONYA entry point with a dependable text smoke-test mode and voice loop."""
+
+
 
 from __future__ import annotations
 
@@ -16,14 +16,14 @@ from core.mood import get_mood_analyzer
 
 
 def process_turn(user_input: str) -> str:
-    """Process, remember, and return one completed user interaction."""
+    
     mood = get_mood_analyzer()
     mood.analyze(user_input)
     return run_agent(user_input)
 
 
 def _run_voice_loop() -> None:
-    """Run voice IO only after optional audio and scheduling dependencies load."""
+    
     try:
         from services.automation import get_automation
         from services.speech import get_audio, listen, speak

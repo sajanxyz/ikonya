@@ -1,6 +1,6 @@
 # IKONYA
 
-IKONYA is a local AI operating-system runtime. Gemini interprets natural
+IKONYA is a local AI operating-system runtime. A health-aware Gemini model router interprets natural
 language, but it never receives direct authority to execute Python or control
 Windows. Every external operation passes through a typed capability registry,
 risk policy, confirmation gate, executor, recovery manager, and local audit.
@@ -37,12 +37,33 @@ flowchart LR
 Create `.env` from `.env.example`:
 
 ```env
-GEMINI_API_KEY=your_google_ai_studio_key
-IKONYA_GEMINI_MODEL=gemini-flash-latest
+GEMINI_API_KEYS=first_google_ai_studio_key,second_google_ai_studio_key
+IKONYA_MODEL_PRIMARY=gemini-3.6-flash
+IKONYA_MODEL_REASONING=gemini-3.5-flash
+IKONYA_MODEL_ENGINEERING=gemini-2.5-pro
+IKONYA_MODEL_FAST=gemini-3.5-flash-lite
+IKONYA_MODEL_EMBEDDING=gemini-embedding-2
 ```
 
-The legacy key name `gemini-flash-latest` remains supported for this existing
-workspace, but `GEMINI_API_KEY` is the preferred configuration name.
+`GEMINI_API_KEYS` accepts any number of comma-separated keys. Each key is
+validated against Gemini's available-model list, health-scored, usage-tracked,
+and automatically bypassed on quota, rate-limit, authentication, or temporary
+service failures. `GEMINI_API_KEY` remains supported for a one-key setup.
+
+## Model routing
+
+| Workload | Preferred model | Fallback order |
+| --- | --- | --- |
+| Conversation and tool-use planning | `gemini-3.6-flash` | 3.5 Flash → 2.5 Flash → Flash-Lite |
+| Deep reasoning, debugging, research | `gemini-3.5-flash` | 3.6 Flash → 2.5 Pro → 2.5 Flash |
+| Architecture and security engineering | `gemini-2.5-pro` | 3.5 Flash → 3.6 Flash → 2.5 Flash |
+| Classification, extraction, summaries | `gemini-3.5-flash-lite` | 2.5 Flash-Lite → 3.1 Flash-Lite → 3.6 Flash |
+| Durable memory embeddings | `gemini-embedding-2` | Deterministic local embedding continuity |
+
+`data/ikonya.db` retains only key fingerprints—never API keys—along with
+per-model request, success/failure, and token totals. A quota or service
+failure cools down the affected key and tries the next healthy key; an invalid
+key is disabled without interrupting other keys.
 
 ## Run and verify
 

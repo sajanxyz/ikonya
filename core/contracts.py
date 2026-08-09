@@ -1,8 +1,4 @@
-"""Stable domain contracts shared across IKONYA systems.
 
-Keeping cross-system data in one small, dependency-free module prevents the
-brain, planner, memory, and automation layers from importing each other.
-"""
 
 from __future__ import annotations
 
@@ -14,12 +10,12 @@ from uuid import uuid4
 
 
 def utc_now() -> str:
-    """Return an unambiguous UTC timestamp suitable for persistence."""
+    
     return datetime.now(timezone.utc).isoformat()
 
 
 class RiskLevel(IntEnum):
-    """Impact classification used by the authorization gate."""
+    
 
     READ_ONLY = 0
     LOW = 1
@@ -30,7 +26,7 @@ class RiskLevel(IntEnum):
 
 @dataclass(frozen=True, slots=True)
 class ToolCall:
-    """A validated, semantic instruction to invoke one registered capability."""
+    
 
     tool_name: str
     arguments: Mapping[str, Any] = field(default_factory=dict)
@@ -39,7 +35,7 @@ class ToolCall:
 
 @dataclass(frozen=True, slots=True)
 class PlanStep:
-    """One ordered operation in a task plan."""
+    
 
     id: str
     objective: str
@@ -49,7 +45,7 @@ class PlanStep:
 
 @dataclass(frozen=True, slots=True)
 class TaskPlan:
-    """Planner output before it reaches the action authorization boundary."""
+    
 
     id: str
     user_request: str
@@ -72,7 +68,7 @@ class TaskPlan:
 
 @dataclass(frozen=True, slots=True)
 class ToolResult:
-    """Result of a tool call, without exposing implementation exceptions."""
+    
 
     tool_name: str
     ok: bool
@@ -83,7 +79,7 @@ class ToolResult:
 
 @dataclass(frozen=True, slots=True)
 class TurnOutcome:
-    """The externally visible result of processing one user utterance."""
+    
 
     text: str
     plan: TaskPlan
@@ -93,5 +89,5 @@ class TurnOutcome:
 
 
 def as_json(value: Any) -> dict[str, Any]:
-    """Convert a dataclass contract into JSON-compatible data."""
+    
     return asdict(value)

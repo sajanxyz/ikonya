@@ -1,4 +1,473 @@
 {
-  "history": [],
-  "current": "neutral"
+  "history": [
+    {
+      "mood": "neutral",
+      "trigger": "Open calculator",
+      "timestamp": "2026-08-07T15:58:24.521780"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "Open calculator",
+      "timestamp": "2026-08-07T15:58:35.457802"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "how are you",
+      "timestamp": "2026-08-07T15:58:51.952777"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "how are you",
+      "timestamp": "2026-08-07T16:00:25.228669"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "hello it's my dad",
+      "timestamp": "2026-08-07T16:03:04.971288"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "what can you do",
+      "timestamp": "2026-08-07T16:03:20.928781"
+    },
+    {
+      "mood": "sad",
+      "trigger": "shut down",
+      "timestamp": "2026-08-07T16:03:45.274491"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "confirm",
+      "timestamp": "2026-08-07T16:04:02.611595"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "would you like me would you like to play perfect for me on YouTube",
+      "timestamp": "2026-08-07T16:19:41.716635"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I meant a perfect song close the close the browser",
+      "timestamp": "2026-08-07T16:20:24.177035"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you close my brave Browser",
+      "timestamp": "2026-08-07T16:21:44.365696"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "play some Arijit songs on YouTube",
+      "timestamp": "2026-08-07T16:22:25.540948"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you send a WhatsApp message",
+      "timestamp": "2026-08-07T16:23:39.619335"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "didi hello",
+      "timestamp": "2026-08-07T16:23:58.844153"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "in WhatsApp message to didi Singh hello",
+      "timestamp": "2026-08-07T16:24:19.552957"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "what things you can do right now",
+      "timestamp": "2026-08-07T16:24:48.702069"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "and open it",
+      "timestamp": "2026-08-07T16:25:23.503105"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "hot and open it",
+      "timestamp": "2026-08-07T16:25:41.696445"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "take a screenshot",
+      "timestamp": "2026-08-07T16:26:07.220238"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "confirm confirm",
+      "timestamp": "2026-08-07T16:26:21.986956"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "confirm",
+      "timestamp": "2026-08-07T16:26:27.636901"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "what did you saying this latest screenshot",
+      "timestamp": "2026-08-07T16:28:34.565005"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "what features you wish to be with you",
+      "timestamp": "2026-08-07T16:29:18.389132"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "close into MD",
+      "timestamp": "2026-08-07T16:29:42.169067"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I want you to do that MD file",
+      "timestamp": "2026-08-07T16:29:59.744102"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I want to do file 225",
+      "timestamp": "2026-08-07T16:30:18.036673"
+    },
+    {
+      "mood": "sad",
+      "trigger": "down",
+      "timestamp": "2026-08-07T16:31:09.540724"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "hello",
+      "timestamp": "2026-08-07T18:44:55.648988"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "hello",
+      "timestamp": "2026-08-07T18:45:40.824472"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "hello",
+      "timestamp": "2026-08-07T18:46:31.386060"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you close anti gravity",
+      "timestamp": "2026-08-07T18:47:05.395197"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you close my Chrome",
+      "timestamp": "2026-08-07T18:50:02.834496"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "confirm",
+      "timestamp": "2026-08-07T18:50:22.406651"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you send a WhatsApp message to my sister saying hi",
+      "timestamp": "2026-08-07T18:58:12.024840"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you read my sister's number",
+      "timestamp": "2026-08-07T18:58:51.862400"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I told you to save in contact with MD file",
+      "timestamp": "2026-08-07T18:59:11.038736"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I said I told you it is inside contact dot MD file",
+      "timestamp": "2026-08-07T18:59:30.695104"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "stop stop stop stop stop stop stop",
+      "timestamp": "2026-08-07T18:59:57.198516"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you send a WhatsApp message now",
+      "timestamp": "2026-08-07T19:01:07.741562"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "send message to my sister saying hi",
+      "timestamp": "2026-08-07T19:01:25.203375"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "send a WhatsApp message to my sister saying hi",
+      "timestamp": "2026-08-07T19:07:31.813310"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you send a WhatsApp message to prashansa didi calling her in the game",
+      "timestamp": "2026-08-07T19:12:48.827419"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you send a WhatsApp message to prashansa Vivek calling her in the game",
+      "timestamp": "2026-08-07T19:13:15.781959"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "tell her to come in the game",
+      "timestamp": "2026-08-07T19:13:36.240837"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "not prashansa Vivek I am saying prashansa didi",
+      "timestamp": "2026-08-07T19:14:21.824489"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I am saying you to send a WhatsApp message to prashansa didi",
+      "timestamp": "2026-08-07T19:14:48.334578"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "call her to play the game",
+      "timestamp": "2026-08-07T19:15:13.850548"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "do you know Tony Stark",
+      "timestamp": "2026-08-07T19:17:17.884911"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I am Tony Stark time Iron Man",
+      "timestamp": "2026-08-07T19:17:39.162916"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you check my system how is my system going",
+      "timestamp": "2026-08-07T19:17:59.088171"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you send a WhatsApp message to prashansa didi saying come in game",
+      "timestamp": "2026-08-07T19:19:07.773784"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you message for saying what is she doing",
+      "timestamp": "2026-08-07T19:23:36.999626"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "I said her",
+      "timestamp": "2026-08-07T19:24:07.126512"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "very very good build for means in mobile legends game",
+      "timestamp": "2026-08-07T19:25:36.226311"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "play song name darkhaast in YouTube",
+      "timestamp": "2026-08-09T06:24:57.705453"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you open Google Assistant in Chrome",
+      "timestamp": "2026-08-09T06:25:14.471631"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you open Google",
+      "timestamp": "2026-08-09T06:25:23.855564"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you open Google AI studio",
+      "timestamp": "2026-08-09T06:25:38.201054"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "open it in Chrome browser not Brave",
+      "timestamp": "2026-08-09T06:25:57.605455"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "Iconia play Bade Achhe Lagte Hain on YouTube",
+      "timestamp": "2026-08-09T06:36:54.874509"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "open firebase on brave",
+      "timestamp": "2026-08-09T06:39:20.509068"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "for the link of service and open it",
+      "timestamp": "2026-08-09T06:39:38.172992"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "Google firebase",
+      "timestamp": "2026-08-09T06:39:55.739503"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can I block any email to be logged in from firebase",
+      "timestamp": "2026-08-09T06:40:36.279292"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "Iconia can you play Until I found you on YouTube",
+      "timestamp": "2026-08-09T06:43:07.936961"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "can you take the screenshot in airlines how is my website",
+      "timestamp": "2026-08-09T06:43:31.075643"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "how it is",
+      "timestamp": "2026-08-09T06:43:55.864579"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "close my Brave",
+      "timestamp": "2026-08-09T06:45:08.706572"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "category",
+      "timestamp": "2026-08-09T06:46:41.548708"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "what are the categories for kids clothes",
+      "timestamp": "2026-08-09T06:46:59.345720"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "open open my brave Browser",
+      "timestamp": "2026-08-09T06:47:39.828500"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "search in my Windows and open brave Browser",
+      "timestamp": "2026-08-09T06:47:56.755113"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "play Until I found you on YouTube",
+      "timestamp": "2026-08-09T06:51:37.721181"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "play taare on YouTube",
+      "timestamp": "2026-08-09T07:01:38.283733"
+    },
+    {
+      "mood": "focused",
+      "trigger": "can you open vs code",
+      "timestamp": "2026-08-09T07:02:02.299471"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "open GitHub",
+      "timestamp": "2026-08-09T07:02:15.969628"
+    },
+    {
+      "mood": "neutral",
+      "trigger": "how to remove remote origin from git",
+      "timestamp": "2026-08-09T07:05:09.485543"
+    }
+  ],
+  "current": "neutral",
+  "daily_summary": {
+    "2026-08-07": [
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "sad",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "sad",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral"
+    ],
+    "2026-08-09": [
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "neutral",
+      "focused",
+      "neutral",
+      "neutral"
+    ]
+  }
 }

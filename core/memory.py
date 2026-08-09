@@ -1,10 +1,4 @@
-"""Compact, structured, and retrievable long-term memory for IKONYA.
 
-Raw dialogue is a short-lived working set.  As it ages, it is replaced by a
-concise episodic summary, while durable user facts are merged by stable keys.
-Both summaries and facts are embedded into the local vector database so only
-relevant knowledge is returned to the brain for a given turn.
-"""
 
 from __future__ import annotations
 
@@ -26,7 +20,7 @@ from core.vector_store import HashingEmbeddingProvider, SQLiteVectorStore, Vecto
 
 @dataclass(frozen=True, slots=True)
 class ConversationTurn:
-    """A short-lived interaction retained for immediate conversational context."""
+    
 
     id: str
     session_id: str
@@ -37,7 +31,7 @@ class ConversationTurn:
 
 @dataclass(frozen=True, slots=True)
 class MemoryFact:
-    """A merged, durable statement about a user or their preferences."""
+    
 
     key: str
     subject: str
@@ -53,13 +47,13 @@ class MemoryFact:
 
 @dataclass(frozen=True, slots=True)
 class RetrievedMemory:
-    """Relevant memory payload given to the conversation manager."""
+    
 
     facts: tuple[MemoryFact, ...]
     episodes: tuple[str, ...]
 
     def render(self, character_limit: int = 1800) -> str:
-        """Render bounded, untrusted memory for inclusion in an LLM prompt."""
+        
         lines: list[str] = []
         if self.facts:
             lines.append("Relevant user facts:")
@@ -71,13 +65,13 @@ class RetrievedMemory:
 
 
 class ConversationSummarizer(Protocol):
-    """A pluggable summarizer; an LLM-backed one may be injected at startup."""
+    
 
     def summarize(self, turns: Sequence[ConversationTurn]) -> str: ...
 
 
 class CompactSummarizer:
-    """Deterministic fallback that safely compacts dialogue without an LLM."""
+    
 
     def summarize(self, turns: Sequence[ConversationTurn]) -> str:
         requests = [f"User requested: {turn.user.strip()}" for turn in turns if turn.user.strip()]
@@ -87,7 +81,7 @@ class CompactSummarizer:
 
 
 class MemoryService:
-    """Owns transactional memory persistence and deterministic compaction."""
+    
 
     _preference_pattern = re.compile(
         r"\b(?:i\s+(?:prefer|like|love|hate)|my\s+favorite)\s+(?P<value>.+)", re.IGNORECASE
@@ -105,12 +99,25 @@ class MemoryService:
         self._settings = settings or get_settings()
         self._lock = threading.RLock()
         self._summarizer = summarizer or CompactSummarizer()
-        self._vectors = vector_store or SQLiteVectorStore(
-            self._settings.database_path,
-            HashingEmbeddingProvider(self._settings.embedding_dimensions),
-        )
+        if vector_store:
+            self._vectors = vector_store
+        else:
+            self._vectors = SQLiteVectorStore(self._settings.database_path, self._embedding_provider())
         self._initialize()
         self._migrate_legacy_memory_once()
+
+    def _embedding_provider(self):
+        
+        try:
+            from services.embeddings import ResilientGeminiEmbeddingProvider
+            from services.model_router import get_model_router
+
+            router = get_model_router()
+            if router.is_configured:
+                return ResilientGeminiEmbeddingProvider(router, self._settings.embedding_dimensions)
+        except (ImportError, RuntimeError) as error:
+            logger.warning("Gemini memory embeddings unavailable at startup: %s", error)
+        return HashingEmbeddingProvider(self._settings.embedding_dimensions)
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -150,7 +157,7 @@ class MemoryService:
             )
 
     def _migrate_legacy_memory_once(self) -> None:
-        """Import prior JSON memory once, then let the compact store own data."""
+        
         with self._lock, self._connect() as connection:
             migrated = connection.execute("SELECT 1 FROM memory_meta WHERE key='legacy_memory_migrated'").fetchone()
         if migrated or not MEMORY_FILE.exists():
@@ -173,7 +180,7 @@ class MemoryService:
                 )
 
     def record_turn(self, user: str, assistant: str, *, session_id: str = "default") -> ConversationTurn:
-        """Persist one turn, derive facts, and compact old dialogue automatically."""
+        
         user = user.strip()
         assistant = assistant.strip()
         if not user:
@@ -190,7 +197,7 @@ class MemoryService:
         return turn
 
     def _extract_facts(self, text: str) -> Iterable[tuple[str, str, str, str, float]]:
-        """Extract only explicit durable facts; guesses are deliberately excluded."""
+        
         match = self._name_pattern.search(text)
         if match:
             yield ("profile:name", "User", "name_is", match.group("value").strip(" ."), 0.98)
@@ -225,7 +232,7 @@ class MemoryService:
     def upsert_fact(
         self, key: str, subject: str, predicate: str, value: str, confidence: float, *, source: str
     ) -> MemoryFact:
-        """Merge a fact by its stable key; newer explicit statements supersede older ones."""
+        
         if not key or not value.strip():
             raise ValueError("Fact key and value are required")
         fact = MemoryFact(key, subject, predicate, value.strip(), max(0.0, min(confidence, 1.0)), utc_now())
@@ -265,7 +272,7 @@ class MemoryService:
         return [ConversationTurn(row["id"], row["session_id"], row["user_text"], row["assistant_text"], row["created_at"]) for row in reversed(rows)]
 
     def retrieve(self, query: str, *, limit: int = 5) -> RetrievedMemory:
-        """Retrieve relevant facts and episode summaries, never raw old transcripts."""
+        
         matches = self._vectors.search(query, namespaces=("fact", "episode"), limit=limit)
         facts: list[MemoryFact] = []
         episodes: list[str] = []
@@ -287,14 +294,14 @@ _memory: MemoryService | None = None
 
 
 def get_memory() -> MemoryService:
-    """Return the process-wide memory system."""
+    
     global _memory
     if _memory is None:
         _memory = MemoryService()
     return _memory
 
 
-# Compatibility functions retained for existing integrations.
+
 def add_to_conversation_memory(user_msg: str, ai_msg: str) -> None:
     get_memory().record_turn(user_msg, ai_msg)
 

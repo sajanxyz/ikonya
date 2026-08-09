@@ -1,4 +1,4 @@
-"""Scheduled tasks: morning routine, study reminders, system health checks."""
+
 
 import time
 import threading
@@ -28,7 +28,7 @@ class AutomationEngine:
     
     def morning_routine(self):
         speak(f"Good morning {USER_PROFILE['nickname']}! Starting your day.")
-        # Gradually increase brightness
+        
         try:
             import screen_brightness_control as sbc
             for i in range(0, 101, 20):
@@ -38,7 +38,7 @@ class AutomationEngine:
             pass
         status = get_monitor().get_formatted_status()
         speak(f"System status: {status}")
-        # Ask for mood
+        
         speak("How are you feeling this morning?")
     
     def study_reminder(self):

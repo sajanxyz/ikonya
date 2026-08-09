@@ -1,4 +1,4 @@
-"""Performance memory that turns completed plans into reusable operational knowledge."""
+
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from core.contracts import TaskPlan, ToolResult, utc_now
 
 
 class ExecutionMemory:
-    """Stores aggregate task success, failures, and practical improvement signals."""
+    
 
     def __init__(self, settings: Settings | None = None) -> None:
         self._settings = settings or get_settings()
@@ -46,7 +46,7 @@ class ExecutionMemory:
             connection.close()
 
     def record(self, plan: TaskPlan, results: Sequence[ToolResult]) -> None:
-        """Persist a completed plan and merge it into its intent-level skill metric."""
+        
         failures = [result.message[:500] for result in results if not result.ok]
         success = not failures and bool(results or not plan.steps)
         failure_summary = " | ".join(failures)
@@ -78,7 +78,7 @@ class ExecutionMemory:
         return "Retain the failure context and request user guidance before retrying a non-idempotent action."
 
     def metrics_for(self, intent: str) -> dict[str, object] | None:
-        """Return a task skill's success rate and last observed improvement signal."""
+        
         with self._connect() as connection:
             row = connection.execute("SELECT * FROM execution_skill_metrics WHERE intent = ?", (intent,)).fetchone()
         if not row:

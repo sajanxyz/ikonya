@@ -1,4 +1,4 @@
-"""Tests for planning validation, authorization, recovery, and execution memory."""
+
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ class _Backend:
 
 class AgentExecutionTests(unittest.TestCase):
     def _settings(self, root: Path) -> Settings:
-        return Settings(data_dir=root, log_dir=root / "logs", gemini_api_key="test-key")
+        return Settings(data_dir=root, log_dir=root / "logs", gemini_api_keys=("test-key",), autonomous_execution=False)
 
     def test_planner_rejects_unregistered_capability(self) -> None:
         planner = SemanticPlanner(
@@ -98,8 +98,8 @@ class AgentExecutionTests(unittest.TestCase):
             self.assertTrue(results[0].ok)
             self.assertEqual(calls, 2)
             metrics = execution_memory.metrics_for("inspect_status")
-            self.assertEqual(metrics["successes"], 1)  # type: ignore[index]
-            self.assertEqual(metrics["failures"], 0)  # type: ignore[index]
+            self.assertEqual(metrics["successes"], 1)  
+            self.assertEqual(metrics["failures"], 0)  
 
     def test_conversation_holds_medium_action_until_confirmation(self) -> None:
         calls: list[str] = []

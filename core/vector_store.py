@@ -1,10 +1,4 @@
-"""Small persistent vector database used for durable IKONYA memory.
 
-The store has no server dependency. It uses SQLite for atomic persistence and
-an injectable embedding provider.  Its default hashing embedding is a genuine
-dense vector representation and keeps the assistant usable offline; deployers
-can swap in a neural provider without changing memory code.
-"""
 
 from __future__ import annotations
 
@@ -25,7 +19,7 @@ from core.logging import logger
 
 
 class EmbeddingProvider(Protocol):
-    """Produces normalized dense vectors for semantically retrievable text."""
+    
 
     @property
     def dimensions(self) -> int: ...
@@ -34,7 +28,7 @@ class EmbeddingProvider(Protocol):
 
 
 class HashingEmbeddingProvider:
-    """Deterministic feature-hashing embedder with word and character signals."""
+    
 
     _token_re = re.compile(r"[\w']+", re.UNICODE)
 
@@ -64,7 +58,7 @@ class HashingEmbeddingProvider:
 
 @dataclass(frozen=True, slots=True)
 class VectorMatch:
-    """A memory returned from a similarity query."""
+    
 
     id: str
     namespace: str
@@ -74,7 +68,7 @@ class VectorMatch:
 
 
 class SQLiteVectorStore:
-    """Thread-safe cosine-similarity vector store backed by SQLite."""
+    
 
     def __init__(self, database_path: Path, embeddings: EmbeddingProvider) -> None:
         self._database_path = database_path
@@ -123,7 +117,7 @@ class SQLiteVectorStore:
         return struct.unpack(f"!{dimensions}f", blob)
 
     def upsert(self, namespace: str, text: str, metadata: dict[str, Any], document_id: str | None = None) -> str:
-        """Create or replace a vector document and return its stable ID."""
+        
         if not namespace or not text.strip():
             raise ValueError("namespace and text are required for vector storage")
         vector = self._embeddings.embed(text)
@@ -143,7 +137,7 @@ class SQLiteVectorStore:
             connection.execute("DELETE FROM vector_documents WHERE id = ?", (document_id,))
 
     def search(self, query: str, *, namespaces: Sequence[str] = (), limit: int = 5) -> list[VectorMatch]:
-        """Return highest cosine matches, filtering low-value zero matches."""
+        
         if not query.strip() or limit < 1:
             return []
         query_vector = self._embeddings.embed(query)

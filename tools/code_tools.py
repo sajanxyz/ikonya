@@ -1,4 +1,4 @@
-"""Code generation, explanation, and execution tools."""
+
 
 import time
 import subprocess
@@ -9,7 +9,7 @@ import pyautogui
 from services.ai_client import get_ai_response
 
 def generate_code(description: str) -> str:
-    """Generate Python code based on description, copy to clipboard and paste."""
+    
     prompt = f"Write production-ready Python code for: {description}. Return only code, no explanations."
     code = get_ai_response(prompt)
     pyperclip.copy(code.strip())
@@ -18,7 +18,7 @@ def generate_code(description: str) -> str:
     return f"Code generated for: {description}\nCopied and pasted."
 
 def explain_code() -> str:
-    """Explain the currently selected code (copied via Ctrl+C)."""
+    
     pyautogui.hotkey('ctrl', 'a')
     time.sleep(0.2)
     pyautogui.hotkey('ctrl', 'c')
@@ -30,9 +30,9 @@ def explain_code() -> str:
     return get_ai_response(prompt)
 
 def execute_python_code(code: str = None) -> str:
-    """Execute Python code (either passed as string or selected text)."""
+    
     if not code:
-        # Try to get selected code
+        
         pyautogui.hotkey('ctrl', 'c')
         time.sleep(0.3)
         code = pyperclip.paste()

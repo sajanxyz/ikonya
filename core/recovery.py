@@ -1,4 +1,4 @@
-"""Bounded recovery analysis for failed, approved capability calls."""
+
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from core.tooling import ToolSpec
 
 
 class RecoveryAction(str, Enum):
-    """The only recovery outcomes an executor is permitted to take."""
+    
 
     RETRY = "retry"
     ASK_USER = "ask_user"
@@ -19,17 +19,17 @@ class RecoveryAction(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class RecoveryDecision:
-    """A transparent recovery decision without exposing internal chain-of-thought."""
+    
 
     action: RecoveryAction
     message: str
 
 
 class RecoveryManager:
-    """Chooses safe recovery paths from tool metadata and observed results."""
+    
 
     def decide(self, spec: ToolSpec, result: ToolResult, attempt: int) -> RecoveryDecision:
-        """Return a bounded action; never retry a non-idempotent side effect."""
+        
         if result.ok:
             return RecoveryDecision(RecoveryAction.STOP, "Capability completed.")
         if spec.idempotent and attempt < spec.max_attempts:

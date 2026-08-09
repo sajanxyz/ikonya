@@ -1,4 +1,4 @@
-"""System monitoring using psutil, GPUtil, etc."""
+
 
 import psutil
 from datetime import datetime
@@ -13,7 +13,7 @@ class SystemMonitor:
         disk = psutil.disk_usage('/')
         battery = psutil.sensors_battery()
         
-        # GPU info if available
+        
         gpu_loads = []
         try:
             import GPUtil
@@ -22,7 +22,7 @@ class SystemMonitor:
         except:
             pass
         
-        # Network info
+        
         net = psutil.net_io_counters()
         net_sent = net.bytes_sent / (1024**3)
         net_recv = net.bytes_recv / (1024**3)

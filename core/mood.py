@@ -1,4 +1,4 @@
-"""Mood analysis with trend tracking."""
+
 
 import json
 from datetime import datetime, date
@@ -61,7 +61,7 @@ class MoodAnalyzer:
             self.data["history"] = self.data["history"][-200:]
         self.data["current"] = mood
         
-        # Update daily summary
+        
         today = date.today().isoformat()
         if today not in self.data["daily_summary"]:
             self.data["daily_summary"][today] = []
@@ -73,7 +73,7 @@ class MoodAnalyzer:
         return self.current_mood
     
     def get_mood_trend(self, days: int = 7) -> Dict:
-        """Return mood frequency over last N days."""
+        
         from collections import Counter
         moods = []
         cutoff = datetime.now().timestamp() - days * 86400
@@ -97,7 +97,7 @@ class MoodAnalyzer:
         most_common = max(set(moods), key=moods.count)
         return f"Today's dominant mood: {most_common}. Recorded {len(moods)} mood shifts."
 
-# Singleton
+
 _mood_analyzer = None
 def get_mood_analyzer():
     global _mood_analyzer

@@ -1,9 +1,4 @@
-"""Central, environment-backed configuration for IKONYA.
 
-Secrets are intentionally never stored in source control.  Configuration is
-read once through :func:`get_settings`, which makes it straightforward to
-inject a test configuration or run multiple isolated IKONYA instances.
-"""
 
 from __future__ import annotations
 
@@ -17,12 +12,7 @@ BASE_DIR: Final[Path] = Path(__file__).resolve().parent
 
 
 def _load_dotenv(path: Path) -> None:
-    """Load simple KEY=VALUE entries without ever overriding real environment values.
-
-    A tiny local loader avoids making configuration bootstrap depend on a third
-    party package.  It intentionally supports the `.env` forms used for API
-    keys, quoted values, comments, and an optional `export` prefix.
-    """
+    
     if not path.is_file():
         return
     try:
@@ -54,40 +44,73 @@ def _env_bool(name: str, default: bool) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _gemini_model_from_env() -> str:
+    
+    value = os.getenv("IKONYA_GEMINI_MODEL", "gemini-flash-latest").strip()
+    if value.startswith("models/"):
+        value = value.removeprefix("models/")
+    return value if value.startswith("gemini-") else "gemini-flash-latest"
+
+
+def _gemini_api_keys_from_env() -> tuple[str, ...]:
+    
+    pooled = os.getenv("GEMINI_API_KEYS", "")
+    legacy = os.getenv(
+        "GEMINI_API_KEY",
+        os.getenv("IKONYA_GEMINI_API_KEY", os.getenv("GEMINI_FLASH_LATEST_API_KEY", os.getenv("gemini-flash-latest", ""))),
+    )
+    values = [item.strip() for item in pooled.split(",") if item.strip()]
+    if not values and legacy.strip():
+        values = [legacy.strip()]
+    return tuple(dict.fromkeys(values))
+
+
 @dataclass(frozen=True, slots=True)
 class Settings:
-    """Validated runtime settings with conservative automation defaults."""
+    
 
     data_dir: Path = field(default_factory=lambda: BASE_DIR / "data")
     log_dir: Path = field(default_factory=lambda: BASE_DIR / "data" / "logs")
     gemini_base_url: str = field(
         default_factory=lambda: os.getenv("IKONYA_GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta")
     )
-    gemini_api_key: str = field(
-        default_factory=lambda: os.getenv(
-            "GEMINI_API_KEY",
-            os.getenv(
-                "IKONYA_GEMINI_API_KEY",
-                os.getenv("GEMINI_FLASH_LATEST_API_KEY", os.getenv("gemini-flash-latest", "")),
-            ),
-        )
-    )
-    gemini_model: str = field(default_factory=lambda: os.getenv("IKONYA_GEMINI_MODEL", "gemini-flash-latest"))
+    gemini_api_key: str = ""  
+    gemini_api_keys: tuple[str, ...] = field(default_factory=_gemini_api_keys_from_env)
+    gemini_model: str = field(default_factory=_gemini_model_from_env)  
+    gemini_primary_model: str = field(default_factory=lambda: os.getenv("IKONYA_MODEL_PRIMARY", "gemini-3.6-flash"))
+    gemini_reasoning_model: str = field(default_factory=lambda: os.getenv("IKONYA_MODEL_REASONING", "gemini-3.5-flash"))
+    gemini_engineering_model: str = field(default_factory=lambda: os.getenv("IKONYA_MODEL_ENGINEERING", "gemini-2.5-pro"))
+    gemini_fast_model: str = field(default_factory=lambda: os.getenv("IKONYA_MODEL_FAST", "gemini-3.5-flash-lite"))
+    gemini_fast_fallback_model: str = field(default_factory=lambda: os.getenv("IKONYA_MODEL_FAST_FALLBACK", "gemini-2.5-flash-lite"))
+    gemini_embedding_model: str = field(default_factory=lambda: os.getenv("IKONYA_MODEL_EMBEDDING", "gemini-embedding-2"))
     llm_temperature: float = field(default_factory=lambda: float(os.getenv("IKONYA_LLM_TEMPERATURE", "0.2")))
     llm_max_tokens: int = field(default_factory=lambda: int(os.getenv("IKONYA_LLM_MAX_TOKENS", "1600")))
     embedding_dimensions: int = field(default_factory=lambda: int(os.getenv("IKONYA_EMBEDDING_DIMENSIONS", "384")))
     recent_turn_limit: int = field(default_factory=lambda: int(os.getenv("IKONYA_RECENT_TURN_LIMIT", "12")))
     summary_turn_threshold: int = field(default_factory=lambda: int(os.getenv("IKONYA_SUMMARY_TURN_THRESHOLD", "8")))
     allow_desktop_control: bool = field(default_factory=lambda: _env_bool("IKONYA_ALLOW_DESKTOP_CONTROL", True))
+    autonomous_execution: bool = field(default_factory=lambda: _env_bool("IKONYA_AUTONOMOUS_MODE", True))
     tts_voice: str = field(default_factory=lambda: os.getenv("IKONYA_TTS_VOICE", "hi-IN-SwaraNeural"))
     tts_rate: str = field(default_factory=lambda: os.getenv("IKONYA_TTS_RATE", "+20%"))
     tts_pitch: str = field(default_factory=lambda: os.getenv("IKONYA_TTS_PITCH", "+8Hz"))
 
     def __post_init__(self) -> None:
+        pooled_keys = tuple(dict.fromkeys((self.gemini_api_key.strip(), *self.gemini_api_keys))) if self.gemini_api_key else self.gemini_api_keys
+        object.__setattr__(self, "gemini_api_keys", tuple(key for key in pooled_keys if key))
+        object.__setattr__(self, "gemini_api_key", self.gemini_api_keys[0] if self.gemini_api_keys else "")
         if not self.gemini_base_url.startswith("https://generativelanguage.googleapis.com/"):
             raise ValueError("IKONYA_GEMINI_BASE_URL must use the Google Generative Language API HTTPS endpoint")
-        if not self.gemini_model.replace("-", "").replace("_", "").replace(".", "").isalnum():
-            raise ValueError("IKONYA_GEMINI_MODEL contains unsupported characters")
+        for model in (
+            self.gemini_model,
+            self.gemini_primary_model,
+            self.gemini_reasoning_model,
+            self.gemini_engineering_model,
+            self.gemini_fast_model,
+            self.gemini_fast_fallback_model,
+            self.gemini_embedding_model,
+        ):
+            if not model.replace("-", "").replace("_", "").replace(".", "").isalnum():
+                raise ValueError(f"Invalid Gemini model identifier: {model!r}")
         if not 0 <= self.llm_temperature <= 2:
             raise ValueError("IKONYA_LLM_TEMPERATURE must be between 0 and 2")
         if self.llm_max_tokens < 64:
@@ -100,11 +123,12 @@ class Settings:
         return self.data_dir / "ikonya.db"
 
 
+
 _settings: Settings | None = None
 
 
 def get_settings() -> Settings:
-    """Return the process settings and create only IKONYA-owned directories."""
+    
     global _settings
     if _settings is None:
         _settings = Settings()
@@ -114,12 +138,12 @@ def get_settings() -> Settings:
 
 
 def reset_settings_for_tests(settings: Settings | None = None) -> None:
-    """Replace cached settings for isolated tests; not for application code."""
+    
     global _settings
     _settings = settings
 
 
-# Compatibility exports for existing integrations. New code should use Settings.
+
 _legacy = get_settings()
 DATA_DIR = _legacy.data_dir
 MEMORY_FILE = DATA_DIR / "memory.json"

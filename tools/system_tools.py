@@ -1,4 +1,4 @@
-"""System control tools: apps, brightness, volume, shutdown, notifications."""
+
 
 import os
 import time
@@ -7,7 +7,7 @@ import platform
 from datetime import datetime
 
 def open_application(app_name: str) -> str:
-    """Opens a Windows application. Supports: chrome, notepad, calculator, explorer, cmd, vs code, spotify, settings, taskmgr."""
+    
     app_map = {
         "chrome": "chrome.exe", "browser": "chrome.exe",
         "notepad": "notepad.exe", "calculator": "calc.exe",
@@ -32,7 +32,7 @@ def open_application(app_name: str) -> str:
     return f"Unknown app: {app_name}"
 
 def system_control(action: str) -> str:
-    """Shutdown, restart, lock, sleep, or hibernate the computer."""
+    
     a = action.lower()
     if "shutdown" in a:
         os.system("shutdown /s /t 10")
@@ -52,7 +52,7 @@ def system_control(action: str) -> str:
     return "Unknown system command."
 
 def control_brightness_volume(command: str) -> str:
-    """Adjust brightness (up/down/50) or volume (up/down/mute/unmute)."""
+    
     cmd = command.lower()
     if "brightness" in cmd:
         try:
@@ -82,7 +82,7 @@ def control_brightness_volume(command: str) -> str:
             pyautogui.press('volumemute')
             return "Volume muted"
         elif "unmute" in cmd:
-            # Toggle mute twice to ensure unmute
+            
             pyautogui.press('volumemute')
             time.sleep(0.1)
             pyautogui.press('volumemute')
@@ -90,7 +90,7 @@ def control_brightness_volume(command: str) -> str:
     return "Could not adjust. Use: brightness up/down/50 or volume up/down/mute."
 
 def get_system_status() -> str:
-    """Return current system stats: CPU, RAM, disk, battery, uptime."""
+    
     try:
         import psutil
         cpu = psutil.cpu_percent(interval=0.5)
@@ -108,13 +108,13 @@ def get_system_status() -> str:
         return f"System status unavailable: {e}"
 
 def send_notification(title: str, message: str) -> str:
-    """Send a Windows toast notification."""
+    
     try:
         from plyer import notification
         notification.notify(title=title, message=message, timeout=5)
         return f"Notification sent: {title}"
     except ImportError:
-        # Fallback: use PowerShell
+        
         ps_cmd = f'powershell -Command "& {{[System.Reflection.Assembly]::LoadWithPartialName(\'System.Windows.Forms\'); [System.Windows.Forms.MessageBox]::Show(\'{message}\', \'{title}\')}}"'
         subprocess.run(ps_cmd, shell=True)
         return f"Notification shown: {title}"

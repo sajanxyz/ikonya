@@ -1,13 +1,16 @@
-"""Text-to-Speech and Speech-to-Text using edge-tts and speech_recognition."""
 
+
+import audioop
 import os
 import threading
 import asyncio
 import tempfile
 import time
+from queue import Empty, Queue
 from pathlib import Path
 
 _pygame_available = False
+os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 try:
     import pygame
     pygame.mixer.init()
@@ -96,16 +99,72 @@ class AudioSystem:
             pygame.mixer.music.stop()
     
     def listen(self, timeout=5, phrase_limit=10) -> str:
-        import speech_recognition as sr
-        r = sr.Recognizer()
-        with sr.Microphone() as source:
-            r.adjust_for_ambient_noise(source, duration=0.5)
-            try:
-                audio = r.listen(source, timeout=timeout, phrase_time_limit=phrase_limit)
-                text = r.recognize_google(audio)
-                return text.strip()
-            except Exception:
-                return None
+        
+        try:
+            import sounddevice as sd
+            import speech_recognition as sr
+        except ImportError as error:
+            print("Speech recognition requires sounddevice and SpeechRecognition. Run pip install -r requirements.txt.")
+            return None
+
+        sample_rate = 16_000
+        sample_width = 2
+        silence_seconds = 0.8
+        energy_threshold = 180
+        chunks: Queue[bytes] = Queue()
+
+        def callback(indata, frames, callback_time, status) -> None:
+            if status:
+                return
+            chunks.put(bytes(indata))
+
+        started = False
+        audio_parts: list[bytes] = []
+        silent_for = 0.0
+        wait_deadline = time.monotonic() + max(0.1, float(timeout))
+        phrase_deadline: float | None = None
+        try:
+            with sd.RawInputStream(
+                samplerate=sample_rate,
+                blocksize=1024,
+                channels=1,
+                dtype="int16",
+                callback=callback,
+            ):
+                while True:
+                    now = time.monotonic()
+                    if not started and now >= wait_deadline:
+                        return None
+                    if phrase_deadline is not None and now >= phrase_deadline:
+                        break
+                    try:
+                        chunk = chunks.get(timeout=0.1)
+                    except Empty:
+                        continue
+                    duration = len(chunk) / (sample_rate * sample_width)
+                    energy = audioop.rms(chunk, sample_width)
+                    if not started:
+                        if energy < energy_threshold:
+                            continue
+                        started = True
+                        phrase_deadline = time.monotonic() + max(0.1, float(phrase_limit))
+                    audio_parts.append(chunk)
+                    if energy < energy_threshold:
+                        silent_for += duration
+                        if silent_for >= silence_seconds:
+                            break
+                    else:
+                        silent_for = 0.0
+        except Exception as error:
+            print(f"Microphone capture error: {error}")
+            return None
+        if not audio_parts:
+            return None
+        try:
+            audio = sr.AudioData(b"".join(audio_parts), sample_rate, sample_width)
+            return sr.Recognizer().recognize_google(audio).strip()
+        except (sr.UnknownValueError, sr.RequestError):
+            return None
 
 _audio = None
 def get_audio():
